@@ -1,0 +1,23 @@
+name: run-unit-tests
+
+on: push
+
+jobs: 
+
+    build-and-test:
+
+        runs-on: ubuntu-latest # can specify what version of operating system it will run on. Very powerful to test in different scenarios on the cloud server.
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4 # These actions are on the github market place and can be custom made. Checkout version 4 is made by github.
+
+            - name: Set up python 3.11
+              uses: actions/setup-python@v5
+              with:
+                python-version: "3.11"
+
+            - name: Install Python dependencies
+              run:
+                python3 -m pip install --upgrade pip
+                python3 -m pip install -r requirements.txt
