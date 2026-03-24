@@ -18,10 +18,10 @@ jobs:
                 python-version: "3.11"
 
             - name: Install Python dependencies
-              run:
+              run: |
                 python3 -m pip install --upgrade pip
                 python3 -m pip install -r requirements.txt
 
             - name: Test with Pytest
-              run:
+              run: |
                 python3 -m pytest -v tests/test_factorial.py 
